@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#350812">
+<title>Звёздный Новый год 2027</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #751c30 0%, #430b19 55%, #21050d 100%);
+  color: #f8e7b0;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .17;
+  background-image:
+    radial-gradient(#e7c56c 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #ffe9a0;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+}
+
+.invitation {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  padding: 48px 28px;
+  border: 1px solid #c9a64e;
+  outline: 1px solid rgba(201,166,78,.25);
+  outline-offset: 8px;
+  background: rgba(45, 5, 15, .82);
+  box-shadow: 0 0 60px rgba(0,0,0,.45);
+  animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+  width: 125px;
+  height: 125px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.organization {
+  color: #d9bd77;
+  font-size: 12px;
+  letter-spacing: 3px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.small-title {
+  color: #e5c77e;
+  letter-spacing: 5px;
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: .98;
+  color: #f5d78d;
+  font-weight: 600;
+  text-shadow: 0 0 25px rgba(229,191,104,.3);
+}
+
+.year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(55px, 10vw, 90px);
+  color: #d5ae54;
+  margin: 5px 0 20px;
+}
+
+.line {
+  width: 100px;
+  height: 1px;
+  background: #c9a64e;
+  margin: 25px auto;
+}
+
+.intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  color: #f8e9c4;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.event-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  color: #f1d18b;
+  margin: 12px 0;
+}
+
+.event-time {
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: #d7bd80;
+}
+
+.section-title {
+  color: #e7c77d;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin: 35px 0 20px;
+}
+
+.host {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: #fff0c6;
+  margin-bottom: 25px;
+}
+
+.program {
+  list-style: none;
+  margin: 0 auto;
+  max-width: 430px;
+}
+
+.program li {
+  padding: 12px;
+  border-bottom: 1px solid rgba(213,174,84,.2);
+  color: #f1dfb6;
+  font-size: 14px;
+  letter-spacing: .5px;
+}
+
+.program li::before {
+  content: "✦ ";
+  color: #d9b45c;
+}
+
+.location {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  line-height: 1.5;
+  color: #fff0c6;
+}
+
+.address {
+  color: #d7bd80;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.final-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1.4;
+  color: #f5d78d;
+  margin-top: 35px;
+}
+
+.music-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid #e4c36e;
+  background: #570d20;
+  color: #f6d987;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(219,177,75,.4);
+  transition: .3s;
+}
+
+.music-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(219,177,75,.7);
+}
+
+.music-label {
+  position: fixed;
+  right: 92px;
+  bottom: 42px;
+  z-index: 10;
+  color: #f3d58d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 500px) {
+  .invitation {
+    padding: 35px 19px;
+  }
+  .intro { font-size: 23px; }
+  .host { font-size: 24px; }
+  .program li { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <main class="invitation">
+
+    <!-- ЛОГОТИП ОРГАНИЗАЦИИ -->
+    <!-- Добавь файл logo.png в папку сайта -->
+    <img src="logo.png"
+         alt="Логотип организации"
+         class="logo"
+         onerror="this.style.display='none'">
+
+    <div class="organization">
+      АДМИНИСТРАЦИЯ ОО «РУКА В РУКЕ»
+    </div>
+
+    <div class="small-title">
+      PRESIDENT CITY HALL ПРИГЛАШАЕТ
+    </div>
+
+    <h1>Звёздный<br>Новый год</h1>
+
+    <div class="year">2027</div>
+
+    <div class="line"></div>
+
+    <div class="intro">
+      Дорогие друзья и коллеги!<br>
+      Приглашаем вас окунуться<br>
+      в атмосферу волшебства,<br>
+      красоты и праздника!
+    </div>
+
+    <div class="event-date">
+      26 декабря
+    </div>
+
+    <div class="event-time">
+      НАЧАЛО В 18:00
+    </div>
+
+    <div class="line"></div>
+
+    <div class="section-title">
+      ВЕДУЩИЙ ВЕЧЕРА
+    </div>
+
+    <div class="host">
+      ✨ Шоумен №1 в Кыргызстане<br>
+      Бакыт Байсариев
+    </div>
+
+    <div class="section-title">
+      ПРОГРАММА ВЕЧЕРА
+    </div>
+
+    <ul class="program">
+      <li>Welcome-drink</li>
+      <li>Интерактив и флешмоб от шоу-балета</li>
+      <li>Праздничная программа</li>
+      <li>Фотозона</li>
+      <li>Музыка, танцы и новогоднее настроение</li>
+    </ul>
+
+    <div class="line"></div>
+
+    <div class="section-title">
+      МЕСТО ПРОВЕДЕНИЯ
+    </div>
+
+    <div class="location">
+      President City Hall
+    </div>
+
+    <div class="address">
+      ул. Ауэзова, 24/3
+    </div>
+
+    <div class="line"></div>
+
+    <div class="final-text">
+      Пусть этот вечер станет<br>
+      незабываемой историей,<br>
+      наполненной радостью,<br>
+      улыбками и сиянием звёзд!
+      <br><br>
+      ✨ До встречи! ✨
+    </div>
+
+  </main>
+</div>
+
+<!-- МУЗЫКА -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="музыка.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-label" id="musicLabel">
+  Включить музыку
+</div>
+
+<button class="music-button"
+        id="musicButton"
+        aria-label="Включить музыку">
+  ♪
+</button>
+
+<script>
+
+// ЗВЁЗДНОЕ НЕБО
+const stars = document.getElementById('stars');
+
+for(let i = 0; i < 65; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = Math.random() > .5 ? '✦' : '·';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (8 + Math.random() * 15) + 'px';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  stars.appendChild(star);
+}
+
+// МУЗЫКАЛЬНЫЙ ПЛЕЕР
+const music = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicButton');
+const musicLabel = document.getElementById('musicLabel');
+
+music.volume = 0.45;
+
+async function toggleMusic() {
+  if(music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = '♫';
+      musicLabel.textContent = 'Музыка играет';
+    } catch(error) {
+      musicLabel.textContent = 'Нажмите ещё раз';
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = '♪';
+    musicLabel.textContent = 'Музыка выключена';
+  }
+}
+
+musicButton.addEventListener('click', toggleMusic);
+
+// Музыка включается только после действия гостя.
+// Это необходимо для работы на телефонах и компьютерах.
+
+</script>
+
+</body>
+</html>
